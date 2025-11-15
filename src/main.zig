@@ -1,4 +1,5 @@
 const std = @import("std");
+const config = @import("config.zig");
 const print = std.debug.print;
 
 pub fn main() !void {
@@ -9,23 +10,50 @@ pub fn main() !void {
     const args = try std.process.argsAlloc(allocator);
     defer std.process.argsFree(allocator, args);
 
-    if (args.len < 2 or args.len > 3) { // gt [option] command
+    if (args.len > 3 or args.len < 2) {
         printHelp();
         std.process.exit(1);
     }
 
-    if (std.mem.eql(u8, args[1], "help")) {
+    var buildConfig: config.BuildConfig = config.getDefaultConfig();
+
+    if (args.len == 3) {
+        const option = args[2];
+        if (std.mem.eql(u8, "file", option)) {
+            buildConfig = try config.loadFromFile(allocator, "guillotine.toml");
+        } else {
+            print("Error: Unknown option `{s}`\n", .{option});
+            print("try to run the `help` command", .{});
+            std.process.exit(1);
+        }
+    }
+
+    const command = args[1];
+
+    if (std.mem.eql(u8, "help", command)) {
         printHelp();
         return;
+    } else if (std.mem.eql(u8, "build", command)) {
+        // build(config);
+    } else if (std.mem.eql(u8, "run", command)) {
+        // buildAndRun(config);
+    } else {
+        print("Error: Unknown command `{s}`", .{command});
+        std.process.exit(1);
     }
 }
 
 fn printHelp() void {
-    print("Guillotine - cut their headers off\n", .{});
-    print("Usage: gt [options] <command>\n", .{});
+    print("Guillotine - cut their headers off\n\n", .{});
+    print("C build system that doesnt use header files\n\n", .{});
+
+    print("Usage:\n", .{});
+    print("\tgt <command> [option]\n", .{});
+
     print("Commands:\n", .{});
     print("\tbuild - builds the project with all the C files in the current directory\n", .{});
     print("\trun - same as build command, but also run the project\n", .{});
+
     print("Options:\n", .{});
-    print("\tfile\n", .{});
+    print("\tfile - in `guillotine.toml` set the files to be compiled, the C compiler and compiler flags\n", .{});
 }
