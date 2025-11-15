@@ -37,6 +37,8 @@ pub fn main() !void {
         // build(config);
     } else if (std.mem.eql(u8, "run", command)) {
         // buildAndRun(config);
+    } else if (std.mem.eql(u8, "config", command)) {
+        print("{f}\n", .{buildConfig});
     } else {
         print("Error: Unknown command `{s}`", .{command});
         std.process.exit(1);
@@ -51,9 +53,10 @@ fn printHelp() void {
     print("\tgt <command> [option]\n", .{});
 
     print("Commands:\n", .{});
-    print("\tbuild - builds the project with all the C files in the current directory\n", .{});
-    print("\trun - same as build command, but also run the project\n", .{});
+    print("\tbuild - builds the project with the build configuration\n", .{});
+    print("\trun - same as build command, but also runs the project\n", .{});
+    print("\tconfig - prints the build configuration\n", .{});
 
     print("Options:\n", .{});
-    print("\tfile - in `guillotine.toml` set the files to be compiled, the C compiler and compiler flags\n", .{});
+    print("\tfile - set the build configuration as specified in `<root_dir>/guillotine.toml`\n", .{});
 }
