@@ -34,9 +34,14 @@ pub fn main() !void {
         printHelp();
         return;
     } else if (std.mem.eql(u8, "build", command)) {
-        // build(config);
+        // TODO
+        // generate(config);
+        // build(generated);
     } else if (std.mem.eql(u8, "run", command)) {
-        // buildAndRun(config);
+        // TODO
+        // generate(config);
+        // build(generated_entry);
+        // run(generated_binary);
     } else if (std.mem.eql(u8, "config", command)) {
         print("{f}\n", .{buildConfig});
     } else {
@@ -53,6 +58,7 @@ fn printHelp() void {
     print("\tgt <command> [option]\n", .{});
 
     print("Commands:\n", .{});
+    print("\thelp - prints this message\n", .{});
     print("\tbuild - builds the project with the build configuration\n", .{});
     print("\trun - same as build command, but also runs the project\n", .{});
     print("\tconfig - prints the build configuration\n", .{});
@@ -60,3 +66,11 @@ fn printHelp() void {
     print("Options:\n", .{});
     print("\tfile - set the build configuration as specified in `<root_dir>/guillotine.toml`\n", .{});
 }
+
+// TODO
+// - integrate tree-sitter
+// - load config from file
+// - better error handling
+// - add generate command
+// - regex/wildcards for files in config, for example
+// you could have something like `files: src/*.c`
